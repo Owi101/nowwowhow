@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz Now, Wow, How</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+
+        .intro {
+            max-width: 900px;
+            margin: 0 auto 2rem auto;
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .intro h1 {
+            margin-top: 0;
+            font-size: 1.8em;
+            color: #007bff;
+        }
+        .intro ul {
+            margin-top: 0.5rem;
+        }
+
+        .matrix-container {
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 1 / 1;
+            border: 2px solid #333;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .cell {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cell h2 {
+            margin: 0 0 0.5rem;
+            font-size: 2em;
+        }
+        
+        .cell p {
+            margin: 0 0 0.5rem;
+            font-size: 0.95em;
+        }
+
+        .cell textarea {
+            width: 90%;
+            height: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+            resize: none;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        #now { background-color: #e3f2fd; border-top-left-radius: 10px; }
+        #challenge { background-color: #ffcdd2; border-top-right-radius: 10px; }
+        #wow { background-color: #ffe0b2; border-bottom-left-radius: 10px; }
+        #how { background-color: #c8e6c9; border-bottom-right-radius: 10px; }
+
+        .axis-label {
+            position: absolute;
+            font-weight: bold;
+            color: #555;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .y-axis-label {
+            top: 50%;
+            left: -4rem;
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        .x-axis-label {
+            bottom: -3rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .x-axis-extreme-left {
+            position: absolute;
+            bottom: -1.5rem;
+            left: 0;
+            font-size: 0.85em;
+            color: #555;
+        }
+        .x-axis-extreme-right {
+            position: absolute;
+            bottom: -1.5rem;
+            right: 0;
+            font-size: 0.85em;
+            color: #555;
+        }
+        .y-axis-extreme-top {
+            position: absolute;
+            top: 0;
+            left: -6.5rem;
+            font-size: 0.85em;
+            transform: rotate(-90deg);
+            color: #555;
+        }
+        .y-axis-extreme-bottom {
+            position: absolute;
+            bottom: 0;
+            left: -6.5rem;
+            font-size: 0.85em;
+            transform: rotate(-90deg);
+            color: #555;
+        }
+
+        .print-button {
+            display: block;
+            margin: 2rem auto 0 auto;
+            padding: 12px 24px;
+            font-size: 1em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .print-button:hover {
+            background-color: #0056b3;
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 0;
+            }
+            .intro { display: none; }
+            .matrix-container {
+                max-width: 100%;
+                height: 90vh;
+                box-shadow: none;
+                border: 2px solid #000;
+                border-radius: 0;
+            }
+            .cell { border: 1px solid #000; }
+            .axis-label { color: #000; }
+            .print-button { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="intro">
+        <h1>Matriz Now, Wow, How</h1>
+        <p>
+            Esta herramienta te ayuda a priorizar ideas según dos criterios: 
+            <strong>viabilidad</strong> (qué tan fácil es implementarlas) e 
+            <strong>innovación</strong> (qué tan novedosas o impactantes son).
+        </p>
+        <ul>
+            <li><strong>NOW:</strong> Fácil de hacer, poco innovador. Acción inmediata.</li>
+            <li><strong>WOW:</strong> Fácil de hacer y muy innovador. Alta prioridad creativa.</li>
+            <li><strong>HOW:</strong> Muy innovador, pero difícil de implementar. Plan a mediano o largo plazo.</li>
+            <li><strong>DESAFÍO:</strong> Difícil y poco innovador. Baja prioridad.</li>
+        </ul>
+    </section>
+
+    <div class="matrix-container">
+        <div class="axis-label y-axis-label">Innovación</div>
+        <div class="axis-label x-axis-label">Viabilidad</div>
+        <div class="x-axis-extreme-left">Difícil</div>
+        <div class="x-axis-extreme-right">Fácil</div>
+        <div class="y-axis-extreme-top">Alta</div>
+        <div class="y-axis-extreme-bottom">Baja</div>
+
+        <div class="cell" id="now">
+            <h2>NOW</h2>
+            <p>Fácil de hacer, poco innovador.</p>
+            <textarea placeholder="Escribe tus ideas aquí..."></textarea>
+        </div>
+        
+        <div class="cell" id="challenge">
+            <h2>DESAFÍO</h2>
+            <p>Difícil de hacer, poco innovador.</p>
+            <textarea placeholder="Escribe tus ideas aquí..."></textarea>
+        </div>
+        
+        <div class="cell" id="wow">
+            <h2>WOW</h2>
+            <p>Fácil de hacer, muy innovador.</p>
+            <textarea placeholder="Escribe tus ideas aquí..."></textarea>
+        </div>
+        
+        <div class="cell" id="how">
+            <h2>HOW</h2>
+            <p>Difícil de hacer, muy innovador.</p>
+            <textarea placeholder="Escribe tus ideas aquí..."></textarea>
+        </div>
+    </div>
+    
+    <button class="print-button" onclick="window.print()">Imprimir</button>
+
+</body>
+</html>
